@@ -33,7 +33,6 @@ public void draw()
     bob.move();
     bob.show();
 
-    // 3. Move and show all bullets
     for (int i = bullets.size() - 1; i >= 0; i--)
     {
         Bullet b = bullets.get(i);
@@ -41,19 +40,25 @@ public void draw()
         b.show();
     }
 
-    // 4. Move and show Asteroids + Check for collisions
     for (int i = rocks.size() - 1; i >= 0; i--)
     {
         Asteroid a = rocks.get(i);
         
-        // Check collision with Spaceship
         if (dist((float)bob.getCenterX(), (float)bob.getCenterY(), (float)a.getCenterX(), (float)a.getCenterY()) < 20)
         {
             rocks.remove(i);
-            continue; // Skip to next asteroid
         }
-        
-        // Check collision with Bullets (Nested Loop!)
+        else
+        {
+            a.move();
+            a.show();
+        }
+    }
+
+    // Check bullet-asteroid collisions AFTER rocks are drawn
+    for (int i = rocks.size() - 1; i >= 0; i--)
+    {
+        Asteroid a = rocks.get(i);
         for (int j = bullets.size() - 1; j >= 0; j--)
         {
             Bullet b = bullets.get(j);
@@ -61,14 +66,8 @@ public void draw()
             {
                 bullets.remove(j);
                 rocks.remove(i);
-                break; // Stop checking bullets because this asteroid is destroyed!
+                break;
             }
-        }
-        
-        // Only move/show if it wasn't removed
-        if (rocks.contains(a)) {
-            a.move();
-            a.show();
         }
     }
 }
