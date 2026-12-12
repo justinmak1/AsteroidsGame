@@ -1,26 +1,18 @@
-
 class Bullet extends Floater
 {
     public Bullet(Spaceship theShip)
     {
         myCenterX = theShip.getCenterX();
         myCenterY = theShip.getCenterY();
-
         myXspeed = theShip.getXspeed();
         myYspeed = theShip.getYspeed();
-
         myPointDirection = theShip.getPointDirection();
-
-        // Move bullet slightly in front of spaceship
-        myCenterX += Math.cos(myPointDirection * Math.PI / 180) * 20;
-        myCenterY += Math.sin(myPointDirection * Math.PI / 180) * 20;
-
-        // Give bullet shooting speed
-        accelerate(6.0);
-
-        myColor = color(255, 255, 0);
+        accelerate(6.0); // Give it a push so it shoots out
+        
+        myColor = color(255, 255, 0); // Yellow bullets
     }
 
+    // Override show() to make them circles instead of polygons
     public void show()
     {
         fill(myColor);
