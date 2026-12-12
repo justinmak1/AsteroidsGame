@@ -19,4 +19,7 @@ class Bullet extends Floater
         noStroke();
         ellipse((float)myCenterX, (float)myCenterY, 5, 5);
     }
+
+    public double getCenterX() { return myCenterX; }
+    public double getCenterY() { return myCenterY; }
 }
