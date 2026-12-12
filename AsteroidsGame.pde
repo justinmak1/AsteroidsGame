@@ -44,14 +44,14 @@ public void draw()
         b.show();
     }
 
-    // 4. Move & Draw Asteroids (Check Ship Collision here only)
+    // 4. Move & Draw Asteroids (Ship collision only)
     for (int i = rocks.size() - 1; i >= 0; i--)
     {
         Asteroid a = rocks.get(i);
         
         if (dist((float)bob.getCenterX(), (float)bob.getCenterY(), (float)a.getCenterX(), (float)a.getCenterY()) < 20)
         {
-            rocks.remove(i); // Ship hit asteroid
+            rocks.remove(i);
         }
         else
         {
@@ -60,23 +60,26 @@ public void draw()
         }
     }
 
-    // 5. Check Bullet-Asteroid Collisions (Separate loop!)
-    for (int i = rocks.size() - 1; i >= 0; i--)
+    // 5. Bullet-Asteroid collisions
+    // We loop over bullets first, then check against asteroids.
+    // If we hit, we remove the bullet and set the asteroid's position off-screen 
+    // so it "disappears" without crashing the loop.
+    for (int j = bullets.size() - 1; j >= 0; j--)
     {
-        Asteroid a = rocks.get(i);
-        for (int j = bullets.size() - 1; j >= 0; j--)
+        Bullet b = bullets.get(j);
+        for (int i = rocks.size() - 1; i >= 0; i--)
         {
-            Bullet b = bullets.get(j);
+            Asteroid a = rocks.get(i);
             if (dist((float)b.getCenterX(), (float)b.getCenterY(), (float)a.getCenterX(), (float)a.getCenterY()) < 15)
             {
-                bullets.remove(j);
-                rocks.remove(i);
-                break;
+                bullets.remove(j);      // Remove bullet safely
+                a.myCenterX = 9999;     // Move asteroid off-screen
+                a.myCenterY = 9999;     // It will no longer be visible or collide
+                break;                  // Stop checking this bullet
             }
         }
     }
 }
-
 public void keyPressed()
 {
     if (key == 'a') { bob.turn(-15); }
